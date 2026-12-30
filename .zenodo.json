@@ -1,0 +1,31 @@
+{
+  "title": "Joint Type-I to Type-II Lifshitz scaling limit and one-dimensional nonlocal counting operator for two-dimensional massive tilted Dirac fermions",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/tilted-dirac-2d-lifshitz-limit-counting-operator",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>We study the two-dimensional massive tilted Dirac operator H(t, v) = t(-i d_x) I + (-i d_x) sigma_x + (-i d_y) sigma_y + D sigma_z - v U(x, y) I on L^2(R^2; C^2) in the joint Type-I to Type-II Lifshitz scaling limit t -&gt; 1^- (s = sqrt(1 - t^2) -&gt; 0^+) along v = g s^2. Conjugating the scaled Birman-Schwinger operator s^2 K_E at E = D s - s^3 z (z &gt; 0) by a unitary momentum boost yields operator-norm convergence at rate O(s log(2/s)) to the rank-one-spin compression T_z x P_-, where T_z = D sqrt(W)(p_x^2 + 2 D z)^(-1/2) sqrt(W) on L^2(R). Whenever 1/g is outside the spectrum of T_z, the discrete eigenvalue count in [0, D s - s^3 z) equals n_&gt;(1/g, T_z) for small s &gt; 0 while (-D s, 0] remains eigenvalue-free. For D = 1 and U = 1_{[0,1]^2}, Dirichlet-Neumann bracketing yields 2 to 3 bound states deeper than s^3 at g = 7, z = 1 and, via uniform logarithmic subtraction, exactly 1 simple bound state in the entire gap (-s, s) at g = 2. Seven core theorems are formalized in Lean 4 and paired with a zero-libm C99 certifier and pure-Python checks.</p>",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "tilted Dirac operator",
+    "Lifshitz transition",
+    "Birman-Schwinger principle",
+    "nonlocal counting operator",
+    "spectral asymptotics",
+    "Lean 4 formalization"
+  ],
+  "language": "eng"
+}

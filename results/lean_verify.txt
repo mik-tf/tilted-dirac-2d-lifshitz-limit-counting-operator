@@ -1,0 +1,14 @@
+⚠ [18250/18252] Built TiltedDirac (9.3s)
+warning: TiltedDirac.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18252] Ran TiltedDirac:irArts
+warning: TiltedDirac.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18252 jobs).
+'TiltedDirac.tilted_completed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.spin_projection_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.const_spin_matrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.const_spin_matrix_det_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.codim1_rank1_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.unit_square_g7_count_implication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltedDirac.unit_square_g2_count_implication' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEANCHECKER_EXIT=0
+535f7930510ec0ac89532399721ae4cd2540eaad417ab7786ce895a3fd688dbd  Challenge.lean

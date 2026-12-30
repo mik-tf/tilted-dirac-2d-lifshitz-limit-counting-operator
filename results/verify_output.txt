@@ -1,0 +1,47 @@
+[1] SymPy exact symbolic identities
+  completed_square=0, matrix_inverse=0, det_M=E^2/s^2-D^2, P_-^2=P_- PASS
+[2] 50-digit mpmath Fourier and Bessel kernel identities
+  1D/2D K0 Laplace transform, K0 >= e^-1 log(1/u), and L1-diff integral PASS
+[3] Joint Lifshitz limit s -> 0+ convergence to T_1 (Gaussian & non-symmetric)
+  Gaussian T_1 target top3: [0.856585 0.473567 0.326048]
+  s=0.400: s^2*mu=[0.565154 0.3019   0.168548], max_err=0.29143, err/(s log(2/s))=0.453
+  s=0.200: s^2*mu=[0.678694 0.360359 0.214354], max_err=0.17789, err/(s log(2/s))=0.386
+  s=0.100: s^2*mu=[0.755269 0.402795 0.252999], max_err=0.10132, err/(s log(2/s))=0.338
+  s=0.050: s^2*mu=[0.802317 0.432304 0.280679], max_err=0.05427, err/(s log(2/s))=0.294
+  s=0.020: s^2*mu=[0.834703 0.455409 0.302147], max_err=0.02390, err/(s log(2/s))=0.260
+  s=0.010: s^2*mu=[0.846375 0.464489 0.310419], max_err=0.01563, err/(s log(2/s))=0.295
+  s=0.005: s^2*mu=[0.852399 0.469354 0.314796], max_err=0.01125, err/(s log(2/s))=0.376
+  Asymmetric T_1 target top3: [0.937027 0.505103 0.346488]
+  asym s=0.200: s^2*mu=[0.749167 0.385292 0.217958], max_err=0.18786, err/(s log(2/s))=0.408
+  asym s=0.100: s^2*mu=[0.830008 0.429653 0.261345], max_err=0.10702, err/(s log(2/s))=0.357
+  asym s=0.050: s^2*mu=[0.879659 0.460286 0.292395], max_err=0.05737, err/(s log(2/s))=0.311
+  asym s=0.020: s^2*mu=[0.91388  0.484199 0.315486], max_err=0.03100, err/(s log(2/s))=0.337
+  asym s=0.005: s^2*mu=[0.9326   0.498574 0.328462], max_err=0.01803, err/(s log(2/s))=0.602
+[4] Unit-square Dirichlet/Neumann bracketing & g=2, g=7 state counts
+  Unit square T_z (z=1.0):
+    j=1: 0.290256 <= 0.449000 <= 0.707107
+    j=2: 0.155270 <= 0.219694 <= 0.290256
+    j=3: 0.104929 <= 0.134569 <= 0.155270
+    j=4: 0.079078 <= 0.095450 <= 0.104929
+    j=5: 0.063406 <= 0.073746 <= 0.079078
+    j=6: 0.052903 <= 0.059947 <= 0.063406
+    g=7, z=1: n_>(1/7, T_1) = 2 in [2, 3] PASS
+  Unit square T_z (z=0.01):
+    j=1: 0.317988 <= 1.141298 <= 7.071068
+    j=2: 0.159115 <= 0.248283 <= 0.317988
+    j=3: 0.106091 <= 0.141890 <= 0.159115
+    j=4: 0.079572 <= 0.097398 <= 0.106091
+    j=5: 0.063659 <= 0.074884 <= 0.079572
+    j=6: 0.053050 <= 0.060410 <= 0.063659
+    g=2, z=0.01: n_>(1/2, T_0.01) = 1 == 1 PASS
+  Uniform lambda_2(T_z) <= 1/pi = 0.318310 < 0.5 verified down to z=1e-4 PASS
+  2D unit square s=0.05, E=0   : s^2*mu=[0.02177 0.01806 0.0125  0.00601]
+  2D unit square s=0.05, z=1   : s^2*mu=[0.43473 0.21073 0.12959 0.09329]
+  2D unit square s=0.05, z=0.01: s^2*mu=[1.12597 0.24078 0.13605 0.09609]
+  2D unit square s=0.02, E=0   : s^2*mu=[0.00487 0.00368 0.00237 0.00112]
+  2D unit square s=0.02, z=1   : s^2*mu=[0.4427  0.2142  0.12998 0.09181]
+  2D unit square s=0.02, z=0.01: s^2*mu=[1.13471 0.24297 0.13699 0.09416]
+  2D unit square s=0.02, E=0    refined (16,6,20,36): [0.00657 0.00593 0.00487 0.00365], diff=0.00253
+  2D unit square s=0.02, z=1    refined (16,6,20,36): [0.44281 0.21448 0.13031 0.09221], diff=0.00040
+  2D unit square s=0.02, z=0.01 refined (16,6,20,36): [1.13488 0.2433  0.13733 0.09457], diff=0.00041
+ALL PASS

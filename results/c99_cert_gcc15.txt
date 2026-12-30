@@ -1,0 +1,24 @@
+# C99 Zero-Libm Certification Receipt
+Compiler: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Flags: -std=c99 -Wall -Wextra -Werror -ffp-contract=off -mno-fma -fno-builtin
+FMA=0
+-O0 == -O2 == UBSan (byte-identical SHA-256: f3777f1391a7964d51d4e6ad67e8b6b5f94b328fe21405d34dcc11ab36bfc41b)
+libm_symbols: none
+
+## Primary certification output
+C99 ZERO-LIBM CERTIFICATION PASS
+  completed_square_and_det: 900/900 rational Pythagorean checks PASS
+  unit_square_g7_z1_j2: 4*484 + 98 = 2034 < 2401 = 49*49 PASS (lambda_2 > 1/7)
+  unit_square_g7_z1_j4: 9*9 + 2 = 83 > 49 = 7*7 PASS (lambda_4 < 1/7)
+  unit_square_g2_upper: pi > 3 => 9 > 4 PASS (lambda_2 < 1/pi < 1/2)
+  unit_square_g2_z0_lower: z0 = 2^(-21) => 560/792 > 1/2 PASS (lambda_1 > 1/2)
+
+## Paired control and sabotage selftest
+CONTROL PASS: unsabotaged certifier returned rc=0
+MUTANT 1 REJECTED PASS (wrong_shift_sign): rc=1
+MUTANT 2 REJECTED PASS (wrong_spin_factor_2pi): rc=2
+MUTANT 3 REJECTED PASS (bad_pi_upper_bound_4): rc=2
+MUTANT 4 REJECTED PASS (bad_pi_lower_bound_2): rc=2
+MUTANT 5 REJECTED PASS (wrong_det_sign): rc=1
+SELFTEST PASS: 1/1 control passed, 5/5 sabotaged mutants rejected
+ALL PASS

@@ -1,0 +1,9 @@
+import TiltedDirac
+
+#print axioms TiltedDirac.tilted_completed_square
+#print axioms TiltedDirac.spin_projection_identity
+#print axioms TiltedDirac.const_spin_matrix_det
+#print axioms TiltedDirac.const_spin_matrix_det_neg
+#print axioms TiltedDirac.codim1_rank1_exclusion
+#print axioms TiltedDirac.unit_square_g7_count_implication
+#print axioms TiltedDirac.unit_square_g2_count_implication

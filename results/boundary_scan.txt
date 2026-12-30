@@ -1,0 +1,35 @@
+# Adversarial Boundary-Hypothesis Scan (MT-425)
+
+Paper: tilted-dirac-2d-lifshitz-limit-counting-operator
+Date: 2026-12-30
+
+## Scope & Boundary Cases Audited
+
+1. Tilt parameter t and gap collapse parameter s = sqrt(1 - t^2):
+   - Domain in Theorems 1-3: |t| < 1 (equivalently s in (0, 1]).
+   - At |t| >= 1 (Type-II / critical Type-III regime), 1 - t^2 <= 0, the spectral gap (-D s, D s) closes completely, and H_0(t) has continuous spectrum spanning R. Excluded by |t| < 1.
+   - Sign reversal t -> -1^+: conjugation by sigma_z flips sigma_x -> -sigma_x and sigma_y -> -sigma_y while leaving t(-i d_x) I + D sigma_z unchanged; repeating the direct expansion with 1 - |t| = O(s^2) replaces rank-1 spin projector P_- = (I - sigma_x)/2 by P_+ = (I + sigma_x)/2, preserving T_z and all eigenvalue counts identically (verified numerically in code/verify.py).
+
+2. Scaling curve v = g s^2 and mass D > 0:
+   - Requires D > 0 (gapped Dirac mass; if D = 0, gap collapses at all t) and g > 0 (attractive well; note that under antiunitary conjugation by sigma_x C, where C is complex conjugation, H(t, v) maps to -H(t, -v), so g < 0 produces symmetric negative-gap states near -D s rather than trivial exclusion; Theorems 1.1-1.3 treat attractive wells g > 0).
+   - At E = D s - s^3 z with z > 0 fixed: requires s^2 z < D (so E > 0 and h^2 = 2 D z - s^2 z^2 > 0), satisfied for all sufficiently small s > 0.
+
+3. Potential U(x, y) hypotheses:
+   - Requires U >= 0 measurable, bounded, and rapidly decaying (explicitly: U(x, y) <= M_0 (1 + |x| + |y|)^(-2 alpha) with alpha > 2, covering all bounded compactly supported potentials and Gaussians), with W(x) = int_R U(x, y) dy positive on an interval of positive length.
+   - Verified in code/verify.py for smooth Gaussian U = exp(-x^2 - y^2), non-symmetric U(x, y) = exp(-x^2 - y^2)*(1 + 0.4*tanh(x-0.2) + 0.25*sin(y+0.3))^2, and discontinuous indicator U = 1_{[0, 1]^2}.
+   - If W = 0 a.e., T_z = 0; excluded by positivity of W on a nondegenerate interval (which guarantees T_z has infinite rank and strictly positive eigenvalues).
+
+4. Threshold exclusion in Theorem 2:
+   - Requires 1/g not in sigma(T_z). At an exact threshold 1/g in sigma(T_z), an O(s log(2/s)) perturbation can shift the near-threshold eigenvalue across E = D s - s^3 z in either direction. Explicitly excluded in Theorem 2.
+   - Lower-gap exclusion on (-D s, 0]: at E <= 0, K_E <= K_0 in quadratic form sense and v ||K_0|| <= g ||U||_inf s / D < 1 for s < D / (g ||U||_inf), rigorously excluding all eigenvalues in (-D s, 0].
+
+5. Unit-square bounds in Theorem 3:
+   - Domain: D = 1, U = 1_{[0, 1]^2}, j >= 1, z > 0.
+   - At g = 7, z = 1: verified lambda_2(T_1) > 1/7 > lambda_4(T_1) without needing 1/7 not in sigma(T_1) for the bracket 2 <= N <= 3 (numerically lambda_3(T_1) = 0.134569 < 1/7 = 0.142857).
+   - At g = 2: uniform subtraction of the rank-two spatial constant logarithmic mode on (0, 1/2) x [0, 1]^2 (dropping only the negative eigenprojection where log(1/h) > 0 for z in (0, 1/2)) plus codimension-1 intersection (Lean codim1_rank1_exclusion) bounds mu_2(s^2 K_E) <= 1/pi + o_s(1) < 1/2 uniformly across all E in (s - s^3/2, s), excluding any shallow second state.
+
+6. Lean 4 and C99 boundary checks:
+   - Lean Challenge.lean quantifies explicitly over s != 0, D : R (algebraic identities hold for all D : R and counting bounds specialize D = 1), z > 0, j >= 1, and dim W >= 2.
+   - C99 certifier checks 900 rational checks (10 primitive Pythagorean triples across 20 signed tilts, 5x3 momentum pairs, and 3 masses), plus 5 paired sabotage mutants rejected (wrong shift sign, halved spin factor 1/(2*pi), weak pi bounds pi < 4 and pi > 2, and wrong determinant sign).
+
+Status: PASS
