@@ -2,9 +2,11 @@
 
 Michaël Perreault (ORCID 0009-0003-0017-7658), Independent researcher
 
-Version 1.0, 2026-12-30.
+Version 1.0.1, 2026-12-31.
 
-(DOI to be added)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25840103.svg)](https://doi.org/10.5281/zenodo.25840103)
+
+(DOI: [10.5281/zenodo.25840103](https://doi.org/10.5281/zenodo.25840103))
 
 Spectral asymptotics, operator-norm convergence, Lean 4 formalization, and zero-libm C99 verification for the two-dimensional massive tilted Dirac operator `H(t, v) = t(-i d_x) I + (-i d_x) sigma_x + (-i d_y) sigma_y + D sigma_z - v U(x, y) I` in the joint Type-I to Type-II Lifshitz limit `t -> 1^-` (`s = sqrt(1 - t^2) -> 0^+`) along `v = g s^2`.
 

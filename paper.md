@@ -2,7 +2,7 @@
 title: "Joint Type-I to Type-II Lifshitz scaling limit and one-dimensional nonlocal counting operator for two-dimensional massive tilted Dirac fermions"
 author: "Michaël Perreault"
 description: "We prove that in the joint Type-I to Type-II Lifshitz scaling limit t -> 1^- along v = g s^2 (s = sqrt(1 - t^2)), the scaled Birman-Schwinger operator of a two-dimensional massive tilted Dirac fermion converges in operator norm at rate O(s log(2/s)) to a one-dimensional nonlocal counting operator T_z governing the exact gap-state count."
-date: "2026-12-30"
+date: "2026-12-31"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -34,7 +34,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 35P20, 81Q10, 47A55, 47G10.
 
-*Version 1.0, 2026-12-30. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-31. DOI: [10.5281/zenodo.25840103](https://doi.org/10.5281/zenodo.25840103). Preprint. CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -321,7 +321,7 @@ Two scope boundaries apply to these results. First, the operator convergence and
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/tilted-dirac-2d-lifshitz-limit-counting-operator; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/tilted-dirac-2d-lifshitz-limit-counting-operator (DOI: 10.5281/zenodo.25840103).
 
 For independent verification, the pure-Python symbolic, multiprecision, and shifted-basis numerical suite (`code/verify.py`, wrapped by `code/run_all.py`) uses only `numpy`, `sympy`, and `mpmath` and runs single-threaded under `OMP_NUM_THREADS=1` via `python3 code/run_all.py`. The zero-libm C99 certifier (`code/certify_tilted_dirac.c`) is compiled and verified via `bash code/run_c99_cert.sh` with `-std=c99 -Wall -Wextra -Werror`, `-ffp-contract=off`, `-mno-fma`, and `-fno-builtin`, confirming `FMA=0`, zero `libm` symbols, byte-identical `-O0 == -O2 == UBSan` output across GCC 13.3.0 and GCC 15.2.0, and rejection of all five paired sabotage mutants (`results/c99_cert.txt`). The Lean 4 formalization (`lean/TiltedDirac.lean`, `lean/Challenge.lean`, `lean/AxiomsCheck.lean`) builds and passes `lake env leanchecker TiltedDirac` under Lean 4.36.0 (`results/lean_verify.txt`).
 
